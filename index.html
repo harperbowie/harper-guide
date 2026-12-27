@@ -9,7 +9,10 @@
 @media(max-width:650px){.tabs{gap:8px}.tabs a{padding:10px 9px}.tabs svg{width:17px;height:17px;margin-bottom:4px}.tabs small{font-size:11px}.tabs [aria-selected=true]:after{top:6px;right:7px}}
 .chooser{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:20px 0 0}.chooser b{font-size:17px}.methods{display:flex;gap:12px;width:min(62%,650px)}.methods button{border-radius:13px;border:1px solid var(--line);background:white;padding:11px 18px;flex:1;text-align:left;color:inherit;position:relative}.methods button[aria-pressed=true]{background:var(--pale);border-color:var(--a);color:var(--a)}.methods button[aria-pressed=true]:after{content:'✓';position:absolute;right:14px;top:10px}.methods button:hover{border-color:var(--a)}
 @media(max-width:800px){.chooser{display:block}.methods{width:100%;margin-top:9px;gap:8px}.methods button{padding:9px;font-size:14px}.methods small{font-size:11px}.methods button[aria-pressed=true]:after{right:7px}.chooser b{font-size:15px}}
-.embedded nav,.embedded footer{display:none}.embedded main{padding:20px 0 40px}body.embedded{margin:0}</style>
+.embedded nav,.embedded footer{display:none}.embedded main{padding:20px 0 40px}body.embedded{margin:0}
+.methods .recommend{display:inline-block;margin-left:5px;padding:2px 5px;border-radius:6px;background:#a63813;color:white;font-size:11px;font-weight:600;line-height:1.35;vertical-align:middle;white-space:nowrap}
+@media(max-width:360px){#codex .methods{flex-direction:column}}
+</style>
 <body><script>if(window.self!==window.top && location.search==='?embed')document.body.classList.add('embedded')</script><nav><a href="https://api.shuiyuai.com/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MiI+CiAgPHJlY3Qgd2lkdGg9IjUyIiBoZWlnaHQ9IjUyIiByeD0iMTUiIGZpbGw9IiMxMTM0M2UiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1IDUpIj4KICAgIDxwYXRoIGZpbGw9IiM4Y2Y0ZGQiIGQ9Ik0yIDIzUTEzIDIyIDE3IDEyUTIzIDAgNDAgM1EzNCAxNyAyMyAxOUw4IDI3WiIvPgogICAgPHBhdGggZmlsbD0iIzQ1YzhiMyIgZD0iTTQgMzBRMTUgMjMgMzUgMjBRMzEgMzAgMTYgMzNMNSAzNVoiLz4KICAgIDxwYXRoIGZpbGw9IiNjZmY5ZjAiIGQ9Ik0xMCAzOFExOCAzNCAyNyAzM1EyMSA0MCAxMCAzOCIvPgogIDwvZz4KPC9zdmc+DQo=" alt="">Harper</a><a href="https://api.shuiyuai.com/pricing">模型广场</a><a href="https://api.shuiyuai.com/keys">API 密钥</a><a href="https://api.shuiyuai.com/dashboard">控制台 ↗</a></nav>
 <main><header><div><small>HARPER / 使用教程</small><h1>把 Harper 接到你的应用</h1><p>先选应用，再按对应方式完成配置。</p></div></header>
 <h2>选择你要使用的应用</h2><ul class="tabs" aria-label="选择应用"></ul><div id="panels"></div>
@@ -74,7 +77,7 @@ cline:{
  faq:[['找不到 Base URL？','检查提供商是否选择了 OpenAI Compatible。使用 OpenAI 官方登录入口时，设置项会不同。'],['切换模式后模型变了？','如果为 Plan 和 Act 分别配置了模型，请核对两个模式各自使用的提供商及模型 ID。']]}
 };
 const apps=[
-['codex','Codex 桌面版','CC Switch / Magpie','https://openai.com/index/introducing-the-codex-app/','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
+['codex','Codex 桌面版','Magpie / CC Switch','https://openai.com/index/introducing-the-codex-app/','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
 ['claude','Claude Desktop','CC Switch / Magpie','https://claude.ai/download','M10 4Q10 14 2 14Q10 14 10 22Q10 14 18 14Q10 14 10 4Z M19 2v7M15.5 5.5h7'],
 ['dsh','DSH 桌面版','在应用内配置','https://www.deepseek.com/harness/','M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3'],
 ['tavern','酒馆通用配置','SillyTavern',st+'installation/','M3 4h18l-9 10z M12 14v6m-5 1h10M7 8h10'],['terminal','Claude Code','CC Switch / Magpie','https://code.claude.com/docs/zh-CN/setup','M2 4h20v16H2z M6 9l3 3-3 3m6 0h5'],...Object.entries(extras).filter(([id])=>id!=='magpie').map(([id,e])=>[id,e.name,e.sub,e.url,e.icon])];
@@ -124,7 +127,11 @@ if(extra){
  faq.splice(0,2,...extra.faq);
  if(id==='cline')steps[0][2]=links(link(url,'查看扩展安装说明'));
 }
-const chooser=switcher?'<div class="chooser"><b>用哪种方式接入 '+name+'？</b><div class="methods" role="group" aria-label="接入方式"><button data-method="cc" aria-pressed="'+(!useMagpie)+'">CC Switch<small>从 Harper 密钥页导入</small></button><button data-method="magpie" aria-pressed="'+useMagpie+'">Magpie<small>通过本地网关分配模型</small></button></div></div>':'';
+const ccButton='<button data-method="cc" aria-pressed="'+(!useMagpie)+'">CC Switch<small>从 Harper 密钥页导入</small></button>';
+const badge=id==='codex'?'<span class="recommend">强烈推荐</span>':'';
+const magpieButton='<button data-method="magpie" aria-pressed="'+useMagpie+'">Magpie'+badge+'<small>通过本地网关分配模型</small></button>';
+const methods=id==='codex'?magpieButton+ccButton:ccButton+magpieButton;
+const chooser=switcher?'<div class="chooser"><b>用哪种方式接入 '+name+'？</b><div class="methods" role="group" aria-label="接入方式">'+methods+'</div></div>':'';
 container.innerHTML=chooser+'<div class="flow">' +flow.map(([title,tip],k)=>'<a href="#'+id+(k+2)+'"><b>0'+(k+1)+'</b><span>'+title+'<small>'+tip+'</small></span></a>').join('')+'</div><div class="layout"><article><div class="row"><div><h2>'+name+'</h2><small>'+(switcher?(useMagpie?'通过 Magpie 接入':'通过 CC Switch 接入'):sub)+'</small></div><div class="os"><button>macOS</button><button>Windows</button></div></div>'+(warning?'<div class="notice">'+warning+'</div>':'')+steps.map(([title,desc,more],k)=>'<section id="'+id+(k+1)+'"><i>'+(k+1)+'</i><div><h3>'+title+'</h3><p>'+desc+'</p>'+more+'</div></section>').join('')+'</article><aside><h3>卡在哪一步？</h3>'+faq.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+link('https://docs.newapi.pro/zh/docs/guide/feature-guide/user/token','密钥图文说明')+link(useMagpie?extras.magpie.docs:extra?extra.docs:switcher?cc+'/blob/main/docs/user-manual/zh/'+(claude&&!cli?'2-providers/2.6-claude-desktop.md':'1-getting-started/1.4-quickstart.md'):tavern?st+'usage/api-connections/openai/':url,useMagpie?'Magpie 官方手册':switcher?'CC Switch 官方手册':'应用官方说明')+'</aside></div>';
 container.dataset.method=useMagpie?'magpie':'cc';
 container.querySelectorAll('[data-method]').forEach(btn=>btn.onclick=()=>{
@@ -134,7 +141,7 @@ container.querySelectorAll('[data-method]').forEach(btn=>btn.onclick=()=>{
 });
 container.querySelectorAll('.flow a').forEach((a,k)=>a.onclick=e=>{e.preventDefault();container.querySelectorAll('section')[k+1].scrollIntoView()});
 }
-render(location.hash==='#'+id+'-magpie'||id==='codex'&&location.hash==='#magpie');
+render(id==='codex'?location.hash!=='#codex-cc':location.hash==='#'+id+'-magpie');
 });
 for(const id of ['codex','claude','terminal','workbuddy','cherry','dsh','tavern','cline'])tabs.append(tabs.querySelector('a[href="#'+id+'"]').parentElement);
 function setOS(value){os=value;const mac=os==='macOS';
@@ -149,7 +156,7 @@ panels.querySelectorAll('[data-method][id]').forEach(el=>{
  const restart=el.querySelector('.restart');
  if(restart)restart.textContent=cli?'退出旧会话，在新终端运行 claude。':(mac?'按 ⌘ Q 完全退出':'从应用菜单或系统托盘完全退出')+'客户端，再重新打开。';
 })}
-function saveRoute(el){history.replaceState(null,'','#'+el.id+(el.dataset.method==='magpie'?'-magpie':''))}
+function saveRoute(el){history.replaceState(null,'','#'+el.id+(el.dataset.method==='magpie'?'-magpie':el.id==='codex'?'-cc':''))}
 setOS(os);
 const active=apps.find(([id])=>location.hash.startsWith('#'+id));
 if(active)tabs.querySelector('[href="#'+active[0]+'"]').setAttribute('data-start','');
