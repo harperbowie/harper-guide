@@ -98,7 +98,7 @@ container.innerHTML='<div class="hd-guide"></div><div id="drawPart" class="hd-gu
 for(const draw of [false,true]){
 const root=container.querySelectorAll('.hd-guide')[Number(draw)].attachShadow({mode:'open'});
 root.append(document.getElementById(draw?'magpie-draw':'magpie-hd').content.cloneNode(true));
-if(draw)root.querySelector('header').insertAdjacentHTML('afterend','<section style="border-left:4px solid #078475"><h2>为什么还要单独接一次生图？</h2><p>在 Harper 这套配置里，6.3A 负责理解你的要求，单独接入聊天 API 还不能出图。官方的生图工具也是由对话模型把画面要求交给专门的图片模型来完成。</p><p>在 Magpie 里把生图密钥和图片模型配好，再把工具添加给 Codex。以后直接说「画一只穿黄雨衣的小狐狸」，就能在同一个对话里调用生图工具，不用手动切换模型。</p><b>保留聊天密钥，另外添加生图密钥。生图按对应模型计费。</b></section>');
+if(draw)root.querySelector('header').insertAdjacentHTML('afterend','<section style="border-left:4px solid #078475"><h2>为什么还需要单独接入生图 API？</h2><p>在官方 Codex 里，你说一句话就能画图，是因为它已经接好了生图工具。对话模型负责理解你的要求，再调用专门的图片模型完成绘制。</p><p>通过中转站分别接入聊天和生图 API 时，只配置 6.3A 聊天密钥，Codex 还不能自动调用图片模型。按下面的步骤在 Magpie 里添加生图密钥、选择图片模型，再把生图工具添加给 Codex。</p><p>只需设置一次。以后直接说「帮我画一只穿着黄色雨衣的小狐狸」，就能在当前对话里画图，无需手动切换模型。</p><b>保留聊天密钥，另外添加生图密钥。生图按对应模型计费。</b></section>');
 if(!draw)root.querySelector('a[href="#step2"]').onclick=e=>{e.preventDefault();root.querySelector('#step2').scrollIntoView()};
 
 const dlg=root.querySelector('dialog'),stage=dlg.querySelector('.stage');
